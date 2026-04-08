@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MoneyTrack - MVP</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <header class="container">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">$</div>
+      <div>
+        <h1>MoneyTrack</h1>
+        <p class="subtitle">MVP – Controle Financeiro Pessoal</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Resumo -->
+    <section class="grid">
+      <div class="card">
+        <h2>Resumo</h2>
+
+        <div class="summary">
+          <div class="summary-item">
+            <span class="label">Total de Receitas</span>
+            <strong id="totalReceitas">R$ 0,00</strong>
+          </div>
+
+          <div class="summary-item">
+            <span class="label">Total de Despesas</span>
+            <strong id="totalDespesas">R$ 0,00</strong>
+          </div>
+
+          <div class="summary-item">
+            <span class="label">Saldo Atual</span>
+            <strong id="saldoAtual" class="saldo">R$ 0,00</strong>
+          </div>
+        </div>
+
+        <p class="hint">
+          Dica: receitas somam no saldo; despesas subtraem. Os dados ficam salvos no navegador.
+        </p>
+      </div>
+
+      <!-- Formulário -->
+      <div class="card">
+        <h2>Nova movimentação</h2>
+
+        <form id="formTransacao" autocomplete="off">
+          <div class="row">
+            <label>Tipo</label>
+            <div class="segmented" role="group" aria-label="Tipo de movimentação">
+              <label class="seg">
+                <input type="radio" name="tipo" value="receita" checked />
+                <span>Receita</span>
+              </label>
+              <label class="seg">
+                <input type="radio" name="tipo" value="despesa" />
+                <span>Despesa</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="row">
+            <label for="descricao">Descrição</label>
+            <input id="descricao" name="descricao" type="text" placeholder="Ex.: Salário, Aluguel, Mercado" />
+          </div>
+
+          <div class="row two">
+            <div>
+              <label for="valor">Valor</label>
+              <input id="valor" name="valor" type="number" step="0.01" min="0" placeholder="Ex.: 2000.00" />
+            </div>
+
+            <div>
+              <label for="data">Data</label>
+              <input id="data" name="data" type="date" />
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="btn primary">Adicionar</button>
+            <button type="button" id="btnLimpar" class="btn ghost">Limpar</button>
+          </div>
+
+          <p id="msg" class="msg" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Lista -->
+    <section class="card">
+      <div class="card-header">
+        <h2>Histórico</h2>
+        <div class="toolbar">
+          <select id="filtroTipo" aria-label="Filtrar por tipo">
+            <option value="todos">Todos</option>
+            <option value="receita">Somente receitas</option>
+            <option value="despesa">Somente despesas</option>
+          </select>
+          <button type="button" id="btnLimparTudo" class="btn danger">Limpar tudo</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="table" aria-label="Tabela de movimentações">
+          <thead>
+            <tr>
+              <th>Tipo</th>
+              <th>Descrição</th>
+              <th>Data</th>
+              <th class="right">Valor</th>
+              <th class="right">Ações</th>
+            </tr>
+          </thead>
+          <tbody id="listaTransacoes">
+            <!-- preenchido via JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <p class="empty" id="estadoVazio">Nenhuma movimentação cadastrada ainda.</p>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <small>MoneyTrack MVP • HTML + CSS + JS • LocalStorage</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
